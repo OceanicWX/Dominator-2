@@ -448,7 +448,7 @@ RS.Heartbeat:Connect(function(dt)
         if hitPart and hitPart.Material == Enum.Material.Grass then
             isOff = true
         end
-        local maxS = isOff and 55 or 75 local maxR = isOff and -20 or -28
+        local maxS = isOff and 55 or 110 local maxR = isOff and -20 or -28
         local fFactor = math.clamp(1 - (absSp / maxS), 0.15, 1.0) local rFactor = math.clamp(1 - (absSp / math.abs(maxR)), 0.25, 1.0)
         if driveState.brake then driveState.currentSpeed = driveState.currentSpeed > 0 and math.max(0, driveState.currentSpeed - BRAKE_FACTOR) or math.min(0, driveState.currentSpeed + BRAKE_FACTOR)
         elseif driveState.forward and not driveState.engineKillOverride then driveState.currentSpeed = math.min(maxS, driveState.currentSpeed + (1.15 * fFactor))
